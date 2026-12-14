@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: MIT
-"""Write the one-line excuse entry to /output/entry.txt."""
+"""Write the one-line excuse entry to /output/entry.txt.
+
+The line lives in entry.txt beside this program and is written
+unchanged after validation, so runs are byte-identical.
+"""
 
 from pathlib import Path
 
@@ -12,5 +16,6 @@ def main() -> None:
     output.write_text(LINE, encoding="utf-8", newline="")
 
 
+# Entry point guard keeps imports side-effect free.
 if __name__ == "__main__":
     main()
